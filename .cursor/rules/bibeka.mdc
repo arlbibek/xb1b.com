@@ -23,6 +23,8 @@
 - Favicon / app icons: generated from the profile portrait `public/images/bibek.webp`.
 - Font stack: `"Helvetica Neue", Helvetica, Arial, sans-serif` (system; do not ship proprietary font files).
 
+- Design tokens: edit `styles/tokens.json`, then `npm run tokens` (never hand-edit `styles/tokens.css`). UI styles use semantic/component tokens; raw rgba only for sky art. See `docs/design-system.md`.
+
 ## Docs
 
 - Keep `docs/` accurate when setup, architecture, or deploy steps change.

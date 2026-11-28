@@ -5,7 +5,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:support": "node --experimental-strip-types --test checks/support.mjs"
+    "test:support": "node --experimental-strip-types --test checks/support.mjs",
+    "tokens": "node scripts/generate-tokens.cjs -c styles/tokens.json -o styles/tokens.css"
   },
   "dependencies": {
     "next": "^16.1.6",

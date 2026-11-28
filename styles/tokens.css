@@ -1,0 +1,115 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-rgb-mist: 220, 230, 255;
+  --primitive-rgb-violet: 167, 139, 250;
+  --primitive-rgb-lavender: 144, 137, 252;
+  --primitive-rgb-rose: 255, 128, 181;
+  --primitive-color-night: #000000;
+  --primitive-color-white: #ffffff;
+  --primitive-color-violet: rgb(167 139 250);
+  --primitive-color-red-300: #fca5a5;
+  --primitive-color-mist-90: rgb(220 230 255 / 0.9);
+  --primitive-color-mist-75: rgb(220 230 255 / 0.75);
+  --primitive-color-mist-55: rgb(220 230 255 / 0.55);
+  --primitive-color-mist-30: rgb(220 230 255 / 0.3);
+  --primitive-color-mist-65: rgb(220 230 255 / 0.65);
+  --primitive-color-mist-32: rgb(220 230 255 / 0.32);
+  --primitive-color-mist-22: rgb(220 230 255 / 0.22);
+  --primitive-color-mist-14: rgb(220 230 255 / 0.14);
+  --primitive-color-mist-06: rgb(220 230 255 / 0.06);
+  --primitive-color-mist-03: rgb(220 230 255 / 0.03);
+  --primitive-color-violet-90: rgb(167 139 250 / 0.9);
+  --primitive-color-violet-80: rgb(167 139 250 / 0.8);
+  --primitive-color-violet-50: rgb(167 139 250 / 0.5);
+  --primitive-color-violet-35: rgb(167 139 250 / 0.35);
+  --primitive-color-violet-12: rgb(167 139 250 / 0.12);
+  --primitive-color-violet-06: rgb(167 139 250 / 0.06);
+  --primitive-font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --primitive-fontSize-11: 11px;
+  --primitive-fontSize-13: 13px;
+  --primitive-fontSize-14: 14px;
+  --primitive-fontSize-16: 16px;
+  --primitive-fontSize-18: 18px;
+  --primitive-fontSize-22: 22px;
+  --primitive-space-1: 4px;
+  --primitive-space-2: 8px;
+  --primitive-space-3: 12px;
+  --primitive-space-4: 16px;
+  --primitive-space-5: 20px;
+  --primitive-space-6: 24px;
+  --primitive-space-8: 32px;
+  --primitive-space-10: 40px;
+  --primitive-space-14: 56px;
+  --primitive-space-16: 64px;
+  --primitive-radius-sm: 4px;
+  --primitive-radius-md: 8px;
+  --primitive-radius-lg: 16px;
+  --primitive-radius-pill: 999px;
+  --primitive-duration-fast: 0.3s;
+  --primitive-duration-base: 0.4s;
+  --primitive-duration-slow: 0.5s;
+  --primitive-duration-slower: 0.7s;
+  --primitive-easing-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-bg: #000000;
+  --color-fg: #ffffff;
+  --color-text-primary: rgb(220 230 255 / 0.9);
+  --color-text-secondary: rgb(220 230 255 / 0.75);
+  --color-text-tertiary: rgb(220 230 255 / 0.55);
+  --color-text-faint: rgb(220 230 255 / 0.3);
+  --color-border-subtle: rgb(220 230 255 / 0.14);
+  --color-border-default: rgb(220 230 255 / 0.22);
+  --color-border-strong: rgb(220 230 255 / 0.32);
+  --color-border-control: rgb(220 230 255 / 0.65);
+  --color-surface-raised: rgb(220 230 255 / 0.03);
+  --color-surface-hover: rgb(220 230 255 / 0.06);
+  --color-accent-default: rgb(167 139 250);
+  --color-accent-strong: rgb(167 139 250 / 0.9);
+  --color-accent-border: rgb(167 139 250 / 0.5);
+  --color-accent-soft: rgb(167 139 250 / 0.12);
+  --color-accent-wash: rgb(167 139 250 / 0.06);
+  --color-accent-selection: rgb(167 139 250 / 0.35);
+  --color-focus: rgb(167 139 250 / 0.8);
+  --color-danger: #fca5a5;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-micro: 11px;
+  --text-caption: 13px;
+  --text-body-sm: 14px;
+  --text-body: 16px;
+  --text-lede: 18px;
+  --text-title: 22px;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 0.3s;
+  --motion-base: 0.4s;
+  --motion-slow: 0.5s;
+  --motion-slower: 0.7s;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --target-min: 44px;
+}
+
+/* === COMPONENTS === */
+:root {
+  --card-bg: rgb(220 230 255 / 0.03);
+  --card-border: rgb(220 230 255 / 0.14);
+  --card-hover-bg: rgb(167 139 250 / 0.06);
+  --card-hover-border: rgb(167 139 250 / 0.5);
+  --card-radius: 16px;
+  --card-padding: 24px;
+  --button-border: rgb(220 230 255 / 0.65);
+  --button-hover-bg: rgb(167 139 250 / 0.12);
+  --button-radius: 8px;
+  --button-padding: 10px 16px;
+  --foot-link-color: rgb(220 230 255 / 0.55);
+  --foot-link-size: 11px;
+  --focus-ring-color: rgb(167 139 250 / 0.8);
+  --focus-ring-width: 1px;
+  --focus-ring-offset: 2px;
+}

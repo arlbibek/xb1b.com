@@ -1,3 +1,5 @@
+// Generated from styles/tokens.json (npm run tokens); load before the styles that use it.
+import "../styles/tokens.css";
 import "../styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import {

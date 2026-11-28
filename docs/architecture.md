@@ -16,7 +16,7 @@
 - `lib/site.ts` — the single source of facts about the site and its owner (title, description, summary, expertise, projects, email). Metadata, JSON-LD, `llms.txt` and the foot links all read from it.
 - SEO / GEO: `app/layout.tsx` holds the metadata; `app/page.tsx` emits JSON-LD (WebSite, ProfilePage, Person, the two projects) and one screen-reader-only summary paragraph; `app/sitemap.ts`, `app/robots.ts` and `app/llms.txt/route.ts` generate `/sitemap.xml`, `/robots.txt` (AI crawlers allowed by name) and `/llms.txt`.
 - `styles/globals.css` — landing visual system (black night sky, left-to-right Milky Way lavender band, sky drift/twinkle keyframes, project links, Helvetica Neue stack, viewport sizing).
-- `public/` — static assets: letter-B favicon and app icons, social card (`images/og.png`), web manifest.
+- `public/` — static assets: favicon and app icons generated from the profile portrait (`images/bibek.webp`), social card (`images/og.png`), web manifest.
 - `next.config.js` — short-link redirects (`/github`, `/resume`, etc.).
 
 ## Key decisions

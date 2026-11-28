@@ -41,8 +41,9 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10000),
     });
     const result = await response.json();
-    const reason = !response.ok ? `siteverify HTTP ${response.status}`
-      : result.success !== true ? `rejected: ${(result["error-codes"] ?? []).join(",") || "unknown"}`
+    // Cloudflare answers 400 for some rejections (e.g. invalid-input-secret).
+    const reason = !response.ok || result.success !== true
+      ? `HTTP ${response.status}, rejected: ${(result["error-codes"] ?? []).join(",") || "unknown"}`
       : result.action !== "support" ? `action ${result.action}`
       : !hosts.has(hostname(String(result.hostname ?? ""))) ? `hostname ${result.hostname} not in ${Array.from(hosts).join(",")}`
       : null;

@@ -157,6 +157,11 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  /* background-clip: text only paints inside the box, and with line-height
+     0.9 the caps rise above it; pad it out and cancel the padding with
+     margins so the layout is unchanged. */
+  padding: 0.12em 0.04em;
+  margin: -0.12em -0.04em;
   font-weight: 700;
   /* Width-bound in portrait (fills ~84vw), height-bound in landscape.
      The .sky mask is derived from these numbers — change them together. */

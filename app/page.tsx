@@ -94,14 +94,9 @@ export default function Home() {
       </div>
       {/* The space keeps the heading "Bibek Aryal", not "BIBEKARYAL", for
           crawlers and screen readers; the spans are blocks so it never shows. */}
-      <div className="landing__hero">
-        <h1 className="landing__name">
-          <span>Bibek</span> <span>Aryal</span>
-        </h1>
-        <p className="landing__tagline">
-          IT and cybersecurity professional with 6+ years of experience.
-        </p>
-      </div>
+      <h1 className="landing__name">
+        <span>Bibek</span> <span>Aryal</span>
+      </h1>
       {/* The sky is decorative and hidden from assistive tech, so this is the
           page's only prose: who this is, for screen readers and crawlers. */}
       <p className="sr-only">{SITE_SUMMARY}</p>

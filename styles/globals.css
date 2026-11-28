@@ -192,29 +192,6 @@ body {
   will-change: background-position, filter;
 }
 
-/* Hero: the name, then one quiet line beneath it. The name sets the width;
-   the tagline takes it (width 0 / min-width 100%) without widening it.
-   Spacing scales with the name's size (--name). */
-.landing__hero {
-  --name: min(27vw, 30vh);
-  position: relative;
-  z-index: 2;
-  display: grid;
-  justify-items: center;
-}
-
-.landing__tagline {
-  width: 0;
-  min-width: 100%;
-  margin: calc(var(--name) * 0.06) 0 0;
-  font-size: clamp(11px, calc(var(--name) * 0.05), 14px);
-  line-height: 1.6;
-  letter-spacing: 0.14em;
-  text-align: center;
-  text-wrap: balance;
-  color: rgba(var(--mw-mist), 0.5);
-}
-
 .landing__name span {
   display: block;
   width: 100%;

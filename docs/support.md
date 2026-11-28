@@ -11,7 +11,8 @@ can link directly to /support; no tracking parameter is required.
    variables in this main site's Vercel project (Production):
    - NEXT_PUBLIC_TURNSTILE_SITE_KEY: widget site key
    - TURNSTILE_SECRET_KEY: widget secret, server only
-   - TURNSTILE_HOSTNAMES: xb1b.com (comma-separated exact hostnames if needed)
+   - TURNSTILE_HOSTNAMES: optional extra allowed hostnames, comma-separated
+     (the host serving the page is always allowed)
 3. Rebuild and redeploy. The public key is embedded at build time.
 4. Test the challenge and verify the recipient in a banking app before launch.
 
@@ -58,3 +59,11 @@ The security suite uses Node's built-in runner; no new dependencies are needed.
 Deploy this main site and configure Turnstile first. Tithi's migration replaces
 its implementation with footer links and 307 redirects for /support and
 /ne/support. Remove unused Turnstile variables from Tithi's deployment later.
+
+## Troubleshooting
+
+If the Cloudflare check succeeds but the page says verification could not
+finish, the API rejected the token. Vercel function logs show the reason as
+`[support] Turnstile verification failed: ...`. `rejected: invalid-input-secret`
+or `invalid-input-response` means TURNSTILE_SECRET_KEY is not the secret of the
+widget whose site key is deployed; copy both from the same widget and redeploy.

@@ -55,6 +55,13 @@ describe("private bank reveal", () => {
       assert.deepEqual(Object.keys(await response.json()), ["error"]);
     });
   }
+  it("accepts the request's own host and loosely formatted allowed hostnames", async () => {
+    delete process.env.TURNSTILE_HOSTNAMES;
+    assert.equal((await POST(request())).status, 200);
+    process.env.TURNSTILE_HOSTNAMES = " https://Other.example/ ";
+    globalThis.fetch = async () => Response.json(result({ hostname: "other.example" }));
+    assert.equal((await POST(request())).status, 200);
+  });
   it("fails closed when verification is unavailable", async () => {
     globalThis.fetch = async () => { throw new Error("offline"); };
     assert.equal((await POST(request())).status, 503);

@@ -9,17 +9,23 @@ const json = (body: unknown, status = 200) => Response.json(body, {
   },
 });
 
+// Accept "xb1b.com", "https://xb1b.com/", "XB1B.com:443" alike.
+const hostname = (value: string) => value.trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/[/:].*$/, "");
+
 export async function POST(request: Request) {
   // Next may normalize the internal request URL to localhost behind a proxy.
   const url = new URL(request.url);
-  const origin = `${url.protocol}//${request.headers.get("host") ?? url.host}`;
+  const host = request.headers.get("host") ?? url.host;
+  const origin = `${url.protocol}//${host}`;
   if (request.headers.get("origin") !== origin)
     return json({ error: "Forbidden" }, 403);
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     return json({ error: "JSON required" }, 415);
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  const hosts = process.env.TURNSTILE_HOSTNAMES?.split(",").map((s) => s.trim()).filter(Boolean);
-  if (!secret || !hosts?.length) return json({ error: "Unavailable" }, 503);
+  const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
+  if (!secret) return json({ error: "Unavailable" }, 503);
+  // The widget must have rendered on this same (origin-checked) host, or on an
+  // explicitly allowed one.
+  const hosts = new Set([hostname(host)].concat((process.env.TURNSTILE_HOSTNAMES ?? "").split(",").map(hostname)).filter(Boolean));
   const raw = await request.text();
   if (raw.length > 4096) return json({ error: "Invalid request" }, 400);
   let token: unknown;
@@ -35,8 +41,15 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10000),
     });
     const result = await response.json();
-    if (!response.ok || result.success !== true || result.action !== "support" || !hosts.includes(result.hostname))
+    const reason = !response.ok ? `siteverify HTTP ${response.status}`
+      : result.success !== true ? `rejected: ${(result["error-codes"] ?? []).join(",") || "unknown"}`
+      : result.action !== "support" ? `action ${result.action}`
+      : !hosts.has(hostname(String(result.hostname ?? ""))) ? `hostname ${result.hostname} not in ${Array.from(hosts).join(",")}`
+      : null;
+    if (reason) {
+      console.warn(`[support] Turnstile verification failed: ${reason}`);
       return json({ error: "Verification failed" }, 403);
+    }
     const image = await readFile(path.join(process.cwd(), "private/support/bank-qr.png"));
     return json({
       qr: `data:image/png;base64,${image.toString("base64")}`,
@@ -49,7 +62,8 @@ export async function POST(request: Request) {
         ["Branch", "Kamalpokhari, Kathmandu, Nepal (Central Office)"],
       ],
     });
-  } catch {
+  } catch (error) {
+    console.error("[support] verification error", error);
     return json({ error: "Temporarily unavailable" }, 503);
   }
 }

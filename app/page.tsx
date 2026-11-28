@@ -95,10 +95,27 @@ export default function Home() {
       </div>
       {/* The space keeps the heading "Bibek Aryal", not "BIBEKARYAL", for
           crawlers and screen readers; the spans are blocks so it never shows. */}
+      <Link className="landing__pill" href="/projects">
+        Projects I&apos;m proud of
+        <span className="landing__pill-path">
+          /projects
+          <svg
+            className="landing__pill-arrow"
+            viewBox="0 0 12 12"
+            width="9"
+            height="9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2.5 6h7M6.5 3l3 3-3 3" />
+          </svg>
+        </span>
+      </Link>
       <div className="landing__hero">
-        <Link className="landing__pill" href="/projects">
-          Projects I&apos;m proud of <b>/projects</b>
-        </Link>
         <p className="landing__intro">Hi, I&apos;m</p>
         <h1 className="landing__name">
           <span>Bibek</span> <span>Aryal</span>

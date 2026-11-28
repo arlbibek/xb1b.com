@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/site";
+import { EMAIL, SITE_NAME } from "@/lib/site";
 import { BankSupport } from "./BankSupport";
 import { Gateways } from "./Gateways";
 import { Projects } from "./Projects";
@@ -13,6 +13,7 @@ const text = {
     privacy: "When you choose to reveal the details, Cloudflare Turnstile processes browser and network information to check for automated access. The bank details stay hidden until the server verifies the check.",
     thanks: "Thank you for supporting my work. Every contribution is optional.",
     other: "नेपाली",
+    contact: "Questions or anything else?",
   },
   ne: {
     title: "मेरो काममा सहयोग गर्नुहोस्",
@@ -22,6 +23,7 @@ const text = {
     privacy: "बैंक विवरण हेर्न रोज्दा स्वचालित पहुँच जाँच्न Cloudflare Turnstile ले ब्राउजर र नेटवर्क जानकारी प्रशोधन गर्छ। सर्भरमा प्रमाणीकरण भएपछि मात्र बैंक विवरण देखाइन्छ।",
     thanks: "मेरो काममा सहयोग गर्नुभएकोमा धन्यवाद। सहयोग पूर्ण रूपमा ऐच्छिक हो।",
     other: "English",
+    contact: "प्रश्न वा अरू केही?",
   },
 };
 
@@ -47,6 +49,9 @@ export function Support({ locale }: { locale: "en" | "ne" }) {
         <Gateways locale={locale} />
         <Projects locale={locale} />
         <p className="support-thanks">{x.thanks}</p>
+        <p id="contact" className="support-contact">
+          {x.contact} <a href={`mailto:${EMAIL}`} lang="en">{EMAIL}</a>
+        </p>
       </div>
     </main>
   );

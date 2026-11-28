@@ -9,6 +9,12 @@ module.exports = {
   async redirects() {
     return [
       {
+        // The contact page folded into /support.
+        source: "/contact",
+        destination: "/support#contact",
+        permanent: false,
+      },
+      {
         source: "/install",
         destination:
           "https://raw.githubusercontent.com/arlbibek/dotfiles/refs/heads/master/scripts/install.sh",

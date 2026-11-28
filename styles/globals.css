@@ -425,9 +425,21 @@ body {
 
 /* Narrow screens: the icons already divide the links, so drop the dots and
    tighten, letting a third link wrap cleanly instead of after a stray dot. */
+.foot__short {
+  display: none;
+}
+
 @media (max-width: 560px) {
   .foot__sep {
     display: none;
+  }
+
+  .foot__long {
+    display: none;
+  }
+
+  .foot__short {
+    display: inline;
   }
 
   .foot__email {
@@ -1099,6 +1111,141 @@ body {
   opacity: 0.6;
 }
 
+/* /support carousel: pages stacked in one cell, cross-fading. */
+.pcarousel {
+  display: grid;
+  gap: 14px;
+}
+
+.pcarousel__stage {
+  display: grid;
+}
+
+.pcarousel__page {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.7s;
+}
+
+.pcarousel__page[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+.pcarousel__slot,
+.pcarousel__slot > div {
+  display: grid;
+}
+
+.pgrid--featured-alt .pcard__glow {
+  background: radial-gradient(circle, rgba(var(--mw-rose), 0.16), rgba(var(--mw-violet), 0.08) 40%, transparent 70%);
+}
+
+.pgrid--featured-alt .pcard__star {
+  animation-delay: -3.5s;
+}
+
+.pcarousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pcarousel__dots {
+  display: flex;
+}
+
+/* 24px hit area around a small dot. */
+.pcarousel__dot,
+.pcarousel__toggle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(var(--mw-mist), 0.5);
+  cursor: pointer;
+}
+
+.pcarousel__dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(var(--mw-mist), 0.25);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s;
+}
+
+.pcarousel__dot:hover::before {
+  background: rgba(var(--mw-mist), 0.5);
+}
+
+.pcarousel__dot[aria-current]::before {
+  width: 16px;
+  background: rgba(var(--mw-violet), 0.9);
+}
+
+.pcarousel__toggle:hover {
+  color: rgba(var(--mw-mist), 0.9);
+}
+
+/* Wide link under the carousel. */
+.pcard--more {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.pcard--more svg {
+  flex: none;
+  opacity: 0.6;
+  transition: opacity 0.4s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pcard--more:hover,
+.pcard--more:focus-visible {
+  border-color: rgba(var(--mw-violet), 0.5);
+  background: rgba(var(--mw-violet), 0.06);
+}
+
+.pcard--more:hover svg,
+.pcard--more:focus-visible svg {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.support-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: rgba(var(--mw-mist), 0.75);
+  font-size: 14px;
+}
+
+.support-contact a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .gateways,
   .pgrid {
@@ -1110,7 +1257,11 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .pcard,
-  .pcard__glow {
+  .pcard__glow,
+  .pcarousel__page,
+  .pcarousel__page[data-active],
+  .pcarousel__dot::before,
+  .pcard--more svg {
     transition: none;
   }
   .pcard__star {

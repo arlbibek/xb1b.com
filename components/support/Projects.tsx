@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { FEATURED, getOpenSource, type Project } from "@/lib/projects";
+import { ProjectCarousel } from "./ProjectCarousel";
 
 type Locale = "en" | "ne";
 
@@ -14,6 +16,11 @@ const text = {
     soon: "Coming soon",
     stars: (n: number) => `${n} GitHub ${n === 1 ? "star" : "stars"}`,
     newTab: "(opens in a new tab)",
+    more: "Check out projects I’m proud of",
+    carousel: "Projects",
+    page: "Projects {n} of {of}",
+    pause: "Pause rotation",
+    play: "Resume rotation",
   },
   ne: {
     title: "तपाईंले केलाई सहयोग गर्दै हुनुहुन्छ",
@@ -26,6 +33,11 @@ const text = {
     soon: "छिट्टै आउँदैछ",
     stars: (n: number) => `${n} GitHub स्टार`,
     newTab: "(नयाँ ट्याबमा खुल्छ)",
+    more: "मलाई गर्व लागेका परियोजनाहरू हेर्नुहोस्",
+    carousel: "परियोजनाहरू",
+    page: "परियोजना {n} / {of}",
+    pause: "घुमाउन रोक्नुहोस्",
+    play: "फेरि घुमाउनुहोस्",
   },
 };
 
@@ -106,15 +118,35 @@ function Repo({ p, x, locale }: { p: Project; x: (typeof text)["en"]; locale: Lo
   );
 }
 
-/** "What you're supporting": the two apps first, then open-source work. Also the body of /projects. */
+/**
+ * /support: "What you're supporting" as a two-up carousel through every
+ * project, then a wide link to /projects. /projects (standalone): the full
+ * list, apps first, then open-source work, under the page's own heading.
+ */
 export async function Projects({ locale, standalone = false }: { locale: Locale; standalone?: boolean }) {
   const x = text[locale];
   const repos = await getOpenSource();
-  // Standalone (/projects): the page supplies its own heading and intro.
+  if (!standalone) {
+    const slides = [
+      ...FEATURED.map((p, i) => <div key={p.name} className={i === 1 ? "pgrid--featured-alt" : undefined}><Featured p={p} x={x} locale={locale} /></div>),
+      ...repos.map((p) => <Repo key={p.name} p={p} x={x} locale={locale} />),
+    ];
+    return (
+      <section className="support-section" aria-labelledby="projects-title">
+        <h2 id="projects-title" className="support-section-title">{x.title}</h2>
+        <p className="support-muted">{x.lede}</p>
+        <ProjectCarousel slides={slides} labels={{ region: x.carousel, page: x.page, pause: x.pause, play: x.play }} />
+        <Link href="/projects" className="pcard pcard--more">
+          <span className="pcard__name pcard__name--sm">{x.more}</span>
+          <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2.5 6h7M6.5 3l3 3-3 3" />
+          </svg>
+        </Link>
+      </section>
+    );
+  }
   return (
-    <section className="support-section" aria-labelledby={standalone ? undefined : "projects-title"}>
-      {!standalone && <h2 id="projects-title" className="support-section-title">{x.title}</h2>}
-      {!standalone && <p className="support-muted">{x.lede}</p>}
+    <section className="support-section">
       <h3 className="support-eyebrow">{x.featured}</h3>
       <div className="pgrid pgrid--featured">
         {FEATURED.map((p) => <Featured key={p.name} p={p} x={x} locale={locale} />)}

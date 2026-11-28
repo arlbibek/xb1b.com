@@ -3,7 +3,7 @@
 ## Product
 
 - Personal site at xb1b.com (formerly bibeka.com.np): single viewport-locked landing page with name "BIBEK / ARYAL".
-- Landing: a "Projects I'm proud of /projects" pill at the top edge, "Hi, I'm" above the name and a one-line tagline below it, and a foot with Support (/support) and Contact (/contact) links with small icons. No GitHub link on the page.
+- Landing: the name with a quiet one-line tagline below it, and a foot with Projects I'm proud of (/projects), Support my work (/support) and Contact (/contact), each with a small icon. No GitHub link on the page.
 - /projects reuses the support page's project showcase (Tithi, Brahma — separate deployments — and open-source repos). /contact is email only (contact@xb1b.com).
 - Owner facts for SEO/GEO live in `lib/site.ts`; keep them true.
 - No backend, no database, no Supabase, no auth, no forms unless explicitly requested.

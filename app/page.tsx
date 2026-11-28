@@ -1,5 +1,6 @@
 import LandingFloatingIcons from "@/components/LandingFloatingIcons";
-import ProjectLinks from "@/components/ProjectLinks";
+import FootLinks from "@/components/FootLinks";
+import Link from "next/link";
 import {
   EMAIL,
   EXPERTISE,
@@ -94,14 +95,23 @@ export default function Home() {
       </div>
       {/* The space keeps the heading "Bibek Aryal", not "BIBEKARYAL", for
           crawlers and screen readers; the spans are blocks so it never shows. */}
-      <h1 className="landing__name">
-        <span>Bibek</span> <span>Aryal</span>
-      </h1>
+      <div className="landing__hero">
+        <Link className="landing__pill" href="/projects">
+          Projects I&apos;m proud of <b>/projects</b>
+        </Link>
+        <p className="landing__intro">Hi, I&apos;m</p>
+        <h1 className="landing__name">
+          <span>Bibek</span> <span>Aryal</span>
+        </h1>
+        <p className="landing__tagline">
+          IT and cybersecurity professional with 6+ years of experience.
+        </p>
+      </div>
       {/* The sky is decorative and hidden from assistive tech, so this is the
           page's only prose: who this is, for screen readers and crawlers. */}
       <p className="sr-only">{SITE_SUMMARY}</p>
       <LandingFloatingIcons />
-      <ProjectLinks />
+      <FootLinks />
     </main>
   );
 }

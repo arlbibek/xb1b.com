@@ -106,14 +106,15 @@ function Repo({ p, x, locale }: { p: Project; x: (typeof text)["en"]; locale: Lo
   );
 }
 
-/** "What you're supporting": the two apps first, then open-source work. */
-export async function Projects({ locale }: { locale: Locale }) {
+/** "What you're supporting": the two apps first, then open-source work. Also the body of /projects. */
+export async function Projects({ locale, standalone = false }: { locale: Locale; standalone?: boolean }) {
   const x = text[locale];
   const repos = await getOpenSource();
+  // Standalone (/projects): the page supplies its own heading and intro.
   return (
-    <section className="support-section" aria-labelledby="projects-title">
-      <h2 id="projects-title" className="support-section-title">{x.title}</h2>
-      <p className="support-muted">{x.lede}</p>
+    <section className="support-section" aria-labelledby={standalone ? undefined : "projects-title"}>
+      {!standalone && <h2 id="projects-title" className="support-section-title">{x.title}</h2>}
+      {!standalone && <p className="support-muted">{x.lede}</p>}
       <h3 className="support-eyebrow">{x.featured}</h3>
       <div className="pgrid pgrid--featured">
         {FEATURED.map((p) => <Featured key={p.name} p={p} x={x} locale={locale} />)}

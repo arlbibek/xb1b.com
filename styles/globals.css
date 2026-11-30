@@ -1240,29 +1240,66 @@ body {
 }
 
 /* ── Music player ─────────────────────────────────────────────────────────
-   A Pixel-style (Material 3 Expressive) media card, top right on /projects
-   and /support. Album art bleeds through as a blurred wash; the play button
-   morphs from a rounded square (paused) to a circle (playing); the played
-   part of the track is a moving wave that flattens when paused. */
+   A compact Pixel-style (Material 3 Expressive) pill at the top right of the
+   page column on /projects and /support. It is part of the page and scrolls
+   with it. Minimized, it becomes a CD that spins while the song plays. */
 
-/* Where the card would cover the nav, push the page down by its height
-   (--mplayer-space is measured in MusicPlayer.tsx). */
-@media (max-width: 1479px) {
-  .support-page {
-    padding-top: var(--mplayer-space, 0px);
-    transition: padding-top var(--motion-slow) var(--motion-ease);
-  }
+/* The listen layout scrolls, so the player above the page scrolls with it. */
+.listen {
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 90% 0%, rgba(var(--primitive-rgb-violet), 0.12), transparent 60%), var(--color-bg);
+}
+
+.listen .support-page {
+  height: auto;
+  overflow: visible;
+  background: none;
+}
+
+.listen .support-content {
+  padding-top: 0;
+}
+
+.mplayer-bar {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  /* Same column as .support-content, so the pill lines up with the page. */
+  width: min(100%, 720px);
+  min-height: 78px;
+  margin: 0 auto;
+  padding: 16px 24px 8px;
+}
+
+@media (max-width: 480px) {
+  .mplayer-bar { padding-inline: 16px; }
+}
+
+/* Audio source: YouTube needs a 200x200 player; nobody needs to see it. */
+.mplayer__source {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mplayer {
-  position: fixed;
-  z-index: 50;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
+  position: relative;
   isolation: isolate;
   overflow: hidden;
-  width: min(var(--player-width), calc(100vw - 32px));
-  padding: 10px 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(var(--player-width), 100%);
+  padding: 6px 6px 6px 6px;
   border: 1px solid var(--player-border);
   border-radius: var(--player-radius);
   background: var(--player-bg);
@@ -1270,135 +1307,84 @@ body {
   backdrop-filter: blur(24px) saturate(140%);
   color: var(--color-fg);
   font-family: var(--font-sans);
-  animation: mplayer-in var(--motion-slower) var(--motion-ease) both;
+  animation: mplayer-pop var(--motion-slow) var(--motion-ease) both;
+  transform-origin: right center;
 }
 
-.mplayer--leaving {
-  animation: mplayer-out var(--motion-fast) var(--motion-ease) both;
-  pointer-events: none;
-}
-
-/* Album art as a soft colour wash behind everything (decorative art). */
+/* Album art as a soft colour wash behind the pill (decorative art). */
 .mplayer::before {
   content: "";
   position: absolute;
   inset: -24px;
   z-index: -1;
   background: var(--mplayer-art) center / cover no-repeat;
-  filter: blur(32px) saturate(150%);
-  opacity: 0.28;
+  filter: blur(28px) saturate(150%);
+  opacity: 0.25;
   transition: opacity var(--motion-slower) var(--motion-ease);
 }
 
 .mplayer--playing::before {
-  opacity: 0.42;
+  opacity: 0.4;
 }
 
-/* Audio source: present for the YouTube API, invisible to people. */
-.mplayer__source {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.mplayer__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 32px;
-  margin-bottom: 8px;
-}
-
-.mplayer__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--color-text-tertiary);
-  font-size: var(--text-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* Bars dance while playing, rest when paused. */
-.mplayer__bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 10px;
-}
-
-.mplayer__bars span {
-  width: 2px;
-  height: 3px;
-  border-radius: 1px;
-  background: var(--color-accent-default);
-}
-
-.mplayer--playing .mplayer__bars span {
-  animation: mplayer-bar 0.9s ease-in-out infinite alternate;
-}
-
-.mplayer--playing .mplayer__bars span:nth-child(2) { animation-delay: -0.3s; }
-.mplayer--playing .mplayer__bars span:nth-child(3) { animation-delay: -0.6s; }
-
-.mplayer__close {
+/* Art and minimized disc share the CD look: art, grooves, a centre hole. */
+.mplayer__art,
+.mdisc {
   position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-right: -8px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-tertiary);
-  cursor: pointer;
-  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
-}
-
-/* 44px hit area around the 32px circle. */
-.mplayer__close::after {
-  content: "";
-  position: absolute;
-  width: var(--target-min);
-  height: var(--target-min);
-}
-
-.mplayer__close:hover {
-  background: var(--color-surface-hover);
-  color: var(--color-fg);
-}
-
-.mplayer__close svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-linecap: round;
-}
-
-.mplayer__row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 56px;
-  align-items: center;
-  gap: 14px;
+  place-items: center;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background:
+    repeating-radial-gradient(circle, transparent 0 2px, rgba(0, 0, 0, 0.12) 2px 3px),
+    conic-gradient(from 30deg, rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, 0.22) 40deg, rgba(255, 255, 255, 0) 90deg, rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, 0.18) 220deg, rgba(255, 255, 255, 0) 270deg),
+    var(--mplayer-art) center / cover no-repeat,
+    var(--color-surface-hover);
+  animation: mplayer-spin 6s linear infinite paused;
+}
+
+.mplayer--playing .mplayer__art,
+.mdisc--playing {
+  animation-play-state: running;
 }
 
 .mplayer__art {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--player-art-radius);
-  object-fit: cover;
-  background: var(--color-surface-hover);
+  width: 40px;
+  height: 40px;
+}
+
+.mdisc__hole {
+  width: 22%;
+  height: 22%;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-border-strong);
+}
+
+.mdisc {
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  border: 1px solid var(--player-border);
+  cursor: pointer;
+  animation:
+    mplayer-pop var(--motion-slow) var(--motion-ease) both,
+    mplayer-spin 6s linear infinite paused;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.mdisc--playing {
+  animation-play-state: running, running;
+}
+
+.mdisc:hover {
+  border-color: var(--color-accent-border);
 }
 
 .mplayer__meta {
   display: grid;
-  gap: 2px;
+  gap: 1px;
+  flex: 1;
   min-width: 0;
 }
 
@@ -1408,30 +1394,37 @@ body {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  line-height: 1.3;
 }
 
 .mplayer__title {
   color: var(--color-text-primary);
-  font-size: var(--text-body);
+  font-size: var(--text-body-sm);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .mplayer__artist {
   color: var(--color-text-tertiary);
-  font-size: var(--text-body-sm);
+  font-size: var(--text-micro);
+}
+
+.mplayer__play,
+.mplayer__min {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
 }
 
 .mplayer__play {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 0;
-  border-radius: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
   background: var(--player-play-bg);
   color: var(--player-play-fg);
-  cursor: pointer;
   transition:
     border-radius var(--motion-slow) var(--motion-ease),
     transform var(--motion-fast) var(--motion-ease),
@@ -1442,13 +1435,8 @@ body {
   border-radius: var(--radius-pill);
 }
 
-.mplayer__play:hover {
-  transform: scale(1.04);
-}
-
-.mplayer__play:active {
-  transform: scale(0.94);
-}
+.mplayer__play:hover { transform: scale(1.05); }
+.mplayer__play:active { transform: scale(0.94); }
 
 .mplayer__play:disabled {
   opacity: 0.6;
@@ -1457,37 +1445,43 @@ body {
 }
 
 .mplayer__play svg {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   fill: currentColor;
 }
 
-.mplayer__progress {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.mplayer__time {
-  min-width: 28px;
+.mplayer__min {
+  width: 32px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--color-text-tertiary);
-  font-size: var(--text-micro);
-  font-variant-numeric: tabular-nums;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
 }
 
-.mplayer__time:last-child {
-  text-align: right;
+.mplayer__min:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-fg);
 }
 
+.mplayer__min svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Progress: played part waves while playing, flat while paused. */
 .mplayer__track {
   --mplayer-at: calc(var(--mplayer-progress, 0) * 100%);
   position: relative;
-  height: 16px;
+  height: 6px;
+  margin-top: 3px;
 }
 
-/* Unplayed remainder: a flat hairline. */
 .mplayer__track::before {
   content: "";
   position: absolute;
@@ -1500,85 +1494,57 @@ body {
   background: var(--player-track);
 }
 
-/* Played part: a wave while playing, a straight line while paused. */
 .mplayer__played {
   position: absolute;
-  top: 50%;
-  left: 0;
+  inset: 0 auto 0 0;
   width: var(--mplayer-at);
-  height: 8px;
-  margin-top: -4px;
   background: var(--player-played);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Crect y='3' width='16' height='2' rx='1'/%3E%3C/svg%3E") 0 0 / 16px 8px repeat-x;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Crect y='3' width='16' height='2' rx='1'/%3E%3C/svg%3E") 0 0 / 16px 8px repeat-x;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Crect y='2' width='12' height='2' rx='1'/%3E%3C/svg%3E") 0 0 / 12px 6px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Crect y='2' width='12' height='2' rx='1'/%3E%3C/svg%3E") 0 0 / 12px 6px repeat-x;
   transition: width 0.5s linear;
 }
 
 .mplayer--playing .mplayer__played {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4C2 1.5 6 1.5 8 4S14 6.5 16 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4C2 1.5 6 1.5 8 4S14 6.5 16 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
-  animation: mplayer-wave 1.2s linear infinite;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3C1.5 1 4.5 1 6 3S10.5 5 12 3' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3C1.5 1 4.5 1 6 3S10.5 5 12 3' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  animation: mplayer-wave 1s linear infinite;
 }
 
-.mplayer__thumb {
-  position: absolute;
-  top: 0;
-  left: var(--mplayer-at);
-  width: 4px;
-  height: 16px;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: var(--player-played);
-  transition: left 0.5s linear;
-}
-
-.mplayer :focus-visible {
+.mplayer :focus-visible,
+.mdisc:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
 }
 
-@keyframes mplayer-in {
+@keyframes mplayer-pop {
   from {
     opacity: 0;
-    transform: translateY(-16px) scale(0.96);
+    transform: scale(0.9);
   }
 }
 
-@keyframes mplayer-out {
-  to {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.96);
-  }
+@keyframes mplayer-spin {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes mplayer-wave {
   to {
-    -webkit-mask-position: 16px 0;
-    mask-position: 16px 0;
+    -webkit-mask-position: 12px 0;
+    mask-position: 12px 0;
   }
-}
-
-@keyframes mplayer-bar {
-  from { height: 3px; }
-  to { height: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .support-page,
+  .mplayer,
   .mplayer::before,
   .mplayer__play,
   .mplayer__played,
-  .mplayer__thumb {
+  .mdisc {
     transition: none;
-  }
-  .mplayer--playing .mplayer__played,
-  .mplayer--playing .mplayer__bars span {
     animation: none;
   }
-  .mplayer--playing .mplayer__bars span { height: 6px; }
-  /* Kept (not "none") so the end of the exit still unmounts the card. */
-  .mplayer,
-  .mplayer--leaving {
-    animation-duration: 1ms;
+  .mplayer__art,
+  .mplayer--playing .mplayer__played {
+    animation: none;
   }
 }

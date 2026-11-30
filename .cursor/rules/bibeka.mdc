@@ -5,7 +5,7 @@
 - Personal site at xb1b.com (formerly bibeka.com.np): single viewport-locked landing page with name "BIBEK / ARYAL".
 - Landing: the name alone, and a foot with Projects I'm proud of (/projects) and Support my work (/support), each with a small icon (short labels on phones). No GitHub link on the page.
 - /projects reuses the support page's project showcase (Tithi, Brahma — separate deployments — and open-source repos). Contact is the email (contact@xb1b.com) at the foot of /support; /contact redirects there.
-- /projects and /support (both locales) show a dismissible Pixel-style (Material 3 Expressive) music toast, top right, playing The Kinks' "Supersonic Rocket Ship" from YouTube quietly. It lives in the `app/(listen)` layout so it survives navigation between them; never put it on the landing.
+- /projects and /support (both locales) show a compact Pixel-style (Material 3 Expressive) music pill at the top right of the page column, in the page (not a floating pop-up), playing The Kinks' "Supersonic Rocket Ship" from YouTube quietly. It minimizes to a spinning CD, never disappears. It lives in the `app/(listen)` layout so it survives navigation between them; never put it on the landing.
 - Owner facts for SEO/GEO live in `lib/site.ts`; keep them true.
 - No backend, no database, no Supabase, no auth, no forms unless explicitly requested.
 - Do not reintroduce `/echo`, `/click`, or similar multi-page portfolio features without an explicit ask.

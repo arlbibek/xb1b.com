@@ -48,7 +48,6 @@
   --primitive-radius-sm: 4px;
   --primitive-radius-md: 8px;
   --primitive-radius-lg: 16px;
-  --primitive-radius-xl: 28px;
   --primitive-radius-pill: 999px;
   --primitive-duration-fast: 0.3s;
   --primitive-duration-base: 0.4s;
@@ -116,11 +115,10 @@
   --focus-ring-offset: 2px;
   --player-bg: rgb(20 17 36 / 0.88);
   --player-border: rgb(220 230 255 / 0.14);
-  --player-radius: 28px;
-  --player-art-radius: 16px;
+  --player-radius: 999px;
   --player-play-bg: rgb(167 139 250);
   --player-play-fg: #000000;
   --player-track: rgb(220 230 255 / 0.22);
   --player-played: rgb(167 139 250);
-  --player-width: 340px;
+  --player-width: 320px;
 }

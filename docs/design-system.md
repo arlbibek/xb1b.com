@@ -108,6 +108,7 @@ focus always shows a visible ring (`--focus-ring-*`).
 | **Copy value** (`.bank__copy`) | value + copy icon at 40% | accent-soft fill, icon 85% | Copied: violet check + "Copied" for 1.6s, announced politely |
 | **Carousel** (`.pcarousel`) | 2-up (1-up ≤ 600px), auto every 5s | pauses on hover/focus | Dots: current is a 16px violet bar. Pause button. Still under reduced motion |
 | **Badge** (`.support-badge`) | pill, caption, violet hairline | none | Status only (Archived, Coming soon) |
+| **Music player** (`.mplayer`) | `--player-*`: 28px radius, dusk glass, blurred album-art wash, rounded-square violet play button, flat track | playing: button morphs to a circle, played track becomes a moving wave, bars dance | Top right on /projects and /support. Dismiss is a 32px circle with a 44px hit area. Reduced motion: no wave, bars or morph transition |
 | **Section label** (`.support-eyebrow`) | micro, uppercase, tracked | none | Groups lists inside a section; never above a page heading |
 
 ## Rules

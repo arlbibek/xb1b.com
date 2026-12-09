@@ -55,13 +55,24 @@ const Arrow = () => (
 
 const host = (url: string) => new URL(url).host;
 
+// Only public app entry links are tagged; preserve canonical URLs in metadata.
+function projectReferral(site: string | undefined): string | undefined {
+  if (!site) return undefined;
+  const url = new URL(site);
+  if (url.protocol !== "https:" || !["tithi.xb1b.com", "brahma.xb1b.com"].includes(url.hostname) || url.pathname !== "/" || url.search || url.hash) return site;
+  url.searchParams.set("utm_source", "xb1b.com");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", "project_showcase");
+  return url.href;
+}
+
 function Featured({ p, x, locale }: { p: Project; x: (typeof text)["en"]; locale: Locale }) {
   return (
     <article className="pcard pcard--featured">
       <span className="pcard__glow" aria-hidden="true" />
       <h4 className="pcard__name" lang="en">
         <span className="pcard__star"><Star size={12} /></span>
-        <a className="pcard__link" href={p.site} target="_blank" rel="noopener">
+        <a className="pcard__link" href={projectReferral(p.site)} target="_blank" rel="noopener">
           {p.name}
           <span className="sr-only"> {x.newTab}</span>
         </a>
